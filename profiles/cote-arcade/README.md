@@ -16,7 +16,7 @@ Do not reset or replace the existing implementation. Continue from the existing 
 
 The COTE PR records a successful final-head C++17 build, 53 self-test assertions, headless smoke test, 3/3 CTest, and ASan/UBSan CTest. It includes a playable Mission 1-1 prototype with drone/defense waves, a fortress-core boss, victory/defeat model states, restart, deterministic simulation, studio/title/cinematic/menu/briefing flow, controller routing, and generated PCM music.
 
-This baseline is not proof of a human playthrough. The current COTE tree does not contain `tools/acceptance/playthrough.py` or an equivalent complete runtime playthrough driver. The final gate is therefore intentionally expected to fail until a real runtime acceptance path is implemented.
+This baseline is not proof of a human playthrough. The COTE branch now includes `--acceptance-playthrough`, registered in CTest. It drives the production front-end dispatcher and `Game::Step` simulation with deterministic player inputs to exercise a complete boss victory, ordinary player defeat, restart after both outcomes, and deterministic replay. The gate must be checked on the latest CI-tested head; do not infer a pass from the source change alone.
 
 ## Run
 
@@ -53,7 +53,7 @@ The ordered gates are deliberately strict:
 5. Pass all registered CTest tests.
 6. Produce the existing 960x540 gameplay screenshot.
 7. Validate PNG signature, chunk CRCs, dimensions, and IEND using the external profile validator.
-8. Pass a new runtime-driven end-to-end playthrough covering opening, menu, instructions, briefing, boss damage stages, victory, defeat, restart, and deterministic replay.
+8. Pass `./build/cote --acceptance-playthrough`, which exercises opening, menu, instructions, briefing, boss damage stages, victory, defeat, restart, and deterministic replay through the production dispatcher and simulation.
 
 The final runtime gate is intentionally not implemented in the verified baseline. Implement an acceptance mode in the game that exercises the same production state transitions, command routing, and simulation as normal play. It must not directly assign victory/defeat state, delete enemies by test-only shortcuts, bypass the front end, or count source-code assertions as a playthrough. Use deterministic scripted player inputs through the real input/simulation path. Record a machine-readable result and fail nonzero on any missed condition.
 
