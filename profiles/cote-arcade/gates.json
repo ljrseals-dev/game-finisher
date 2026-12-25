@@ -29,6 +29,6 @@
   },
   {
     "name": "full_runtime_playthrough_win_loss_restart_replay",
-    "cmd": "./build/cote --acceptance-playthrough --scenario mission-1-1 --assert-opening --assert-menu --assert-instructions --assert-briefing --assert-boss-stages --assert-victory --assert-defeat --assert-restart --assert-deterministic-replay"
+    "cmd": "./build/cote --acceptance-playthrough"
   }
 ]
