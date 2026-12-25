@@ -7,7 +7,8 @@ This profile is stored in Game Finisher, outside the COTE checkout. Keep the gat
 - Game: [ljrseals-dev/Cote](https://github.com/ljrseals-dev/Cote)
 - Existing implementation branch: `cote/gameplay-vertical-slice`
 - Existing PR: [#2](https://github.com/ljrseals-dev/Cote/pull/2), open and draft when this profile was authored.
-- Verified starting head: `6be8979ab134cf1fd42c1adf30105da1a1d5afd3`
+- BUILD-08 starting head: `6be8979ab134cf1fd42c1adf30105da1a1d5afd3`
+- Current CI-verified COTE head: `5cdb1f4331f51a5921fa4652a8e2773bd15d9ef8`
 - Engine: [ljrseals-dev/game-engine-files](https://github.com/ljrseals-dev/game-engine-files), pinned in COTE CI to `0199c71d0f620583e7d008612c5dce312208aaec`.
 
 Do not reset or replace the existing implementation. Continue from the existing COTE branch and latest head; fetch and verify the branch before any edit. Preserve the approved diagonal overhead camera and existing gameplay, boss, opening, controls, and audio work.
@@ -63,6 +64,7 @@ Do not change this external gate file to make a failing game pass. If the comman
 
 The current COTE implementation added the runtime playthrough CLI and CI executed it successfully on head `5cdb1f4331f51a5921fa4652a8e2773bd15d9ef8`:
 
+- Push workflow #132: https://github.com/ljrseals-dev/Cote/actions/runs/51773120623 — PASS (build-test and sanitizer jobs).
 - Pull-request workflow #133: https://github.com/ljrseals-dev/Cote/actions/runs/51773125427 — PASS (build-test and sanitizer jobs).
 - The explicit `--acceptance-playthrough` command passed: front-end route, boss victory through scripted normal inputs, defeat through ordinary hostile simulation, restart after both outcomes, and deterministic replay.
 - Reported simulation ticks: victory 1,523; defeat 2,093; replay 1,282.
