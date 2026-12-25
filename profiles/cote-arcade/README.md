@@ -59,6 +59,18 @@ The runtime acceptance mode has now been added to the COTE branch. Review it to 
 
 Do not change this external gate file to make a failing game pass. If the command-line acceptance interface must change, update this profile only through a separate reviewed Game Finisher change with an explanation and equivalent or stronger coverage.
 
+## Fresh COTE automated evidence
+
+The current COTE implementation added the runtime playthrough CLI and CI executed it successfully on head `5cdb1f4331f51a5921fa4652a8e2773bd15d9ef8`:
+
+- Pull-request workflow #133: https://github.com/ljrseals-dev/Cote/actions/runs/51773125427 — PASS (build-test and sanitizer jobs).
+- The explicit `--acceptance-playthrough` command passed: front-end route, boss victory through scripted normal inputs, defeat through ordinary hostile simulation, restart after both outcomes, and deterministic replay.
+- Reported simulation ticks: victory 1,523; defeat 2,093; replay 1,282.
+- CTest: 4/4 passed, including `cote_end_to_end_playthrough`.
+- ASan/UBSan CTest: 4/4 passed.
+
+This is COTE CI evidence, not evidence that the Game Finisher agent loop was invoked. **Game Finisher CLI loop against COTE — NOT RUN** in this execution environment: the local container cannot resolve `github.com` for checkout and has no installed coding-agent CLI. The profile is ready for that local run; no FINISHED result is claimed.
+
 ## Release gates not automated here
 
 A green headless run does not establish physical controller operation, audible hardware output, window/fullscreen behavior on real displays, or human playability. Keep the COTE desktop playtest record marked NOT RUN until a tester performs it and records OS, display, controller, audio device, mission outcome, defeat/restart, and evidence.
