@@ -1,0 +1,73 @@
+# COTE arcade completion profile
+
+This profile is stored in Game Finisher, outside the COTE checkout. Keep the gate definition and this profile outside `GAME_DIR`: the agent being driven must not be able to weaken its own acceptance criteria.
+
+## Ground truth checked
+
+- Game: [ljrseals-dev/Cote](https://github.com/ljrseals-dev/Cote)
+- Existing implementation branch: `cote/gameplay-vertical-slice`
+- Existing PR: [#2](https://github.com/ljrseals-dev/Cote/pull/2), open and draft when this profile was authored.
+- Verified starting head: `6be8979ab134cf1fd42c1adf30105da1a1d5afd3`
+- Engine: [ljrseals-dev/game-engine-files](https://github.com/ljrseals-dev/game-engine-files), pinned in COTE CI to `0199c71d0f620583e7d008612c5dce312208aaec`.
+
+Do not reset or replace the existing implementation. Continue from the existing COTE branch and latest head; fetch and verify the branch before any edit. Preserve the approved diagonal overhead camera and existing gameplay, boss, opening, controls, and audio work.
+
+## Current verified baseline
+
+The COTE PR records a successful final-head C++17 build, 53 self-test assertions, headless smoke test, 3/3 CTest, and ASan/UBSan CTest. It includes a playable Mission 1-1 prototype with drone/defense waves, a fortress-core boss, victory/defeat model states, restart, deterministic simulation, studio/title/cinematic/menu/briefing flow, controller routing, and generated PCM music.
+
+This baseline is not proof of a human playthrough. The current COTE tree does not contain `tools/acceptance/playthrough.py` or an equivalent complete runtime playthrough driver. The final gate is therefore intentionally expected to fail until a real runtime acceptance path is implemented.
+
+## Run
+
+Use two sibling checkouts so the CMake dependency path matches COTE's existing CI:
+
+```bash
+git clone https://github.com/ljrseals-dev/Cote.git
+git -C Cote fetch origin
+git -C Cote checkout cote/gameplay-vertical-slice
+git -C Cote pull --ff-only origin cote/gameplay-vertical-slice
+
+git clone https://github.com/ljrseals-dev/game-engine-files.git
+git -C game-engine-files checkout 0199c71d0f620583e7d008612c5dce312208aaec
+
+python3 finisher.py "$PWD/Cote" profiles/cote-arcade/gates.json \
+  --agent "YOUR_CODING_AGENT_CLI" \
+  --memory "$PWD/finisher-memory/cote" \
+  --cohort senior \
+  --patience 8
+```
+
+Replace the agent placeholder with a locally installed coding-agent CLI that reads the task from stdin and edits only the COTE checkout. Run inside a disposable container or isolated worktree with no ambient credentials. The agent inherits its process permissions. Do not expose GitHub write credentials, signing keys, home-directory secrets, or unrelated repositories to it.
+
+Game Finisher itself has no MCP integration and does not fetch repositories. The operator must prepare the two checkouts and agent executable.
+
+## Gate contract
+
+The ordered gates are deliberately strict:
+
+1. Configure against the pinned sibling engine checkout.
+2. Build the actual C++17 desktop application.
+3. Preserve and pass the existing gameplay and runtime-input self-tests.
+4. Start headlessly with dummy SDL video/audio drivers.
+5. Pass all registered CTest tests.
+6. Produce the existing 960x540 gameplay screenshot.
+7. Validate PNG signature, chunk CRCs, dimensions, and IEND using the external profile validator.
+8. Pass a new runtime-driven end-to-end playthrough covering opening, menu, instructions, briefing, boss damage stages, victory, defeat, restart, and deterministic replay.
+
+The final runtime gate is intentionally not implemented in the verified baseline. Implement an acceptance mode in the game that exercises the same production state transitions, command routing, and simulation as normal play. It must not directly assign victory/defeat state, delete enemies by test-only shortcuts, bypass the front end, or count source-code assertions as a playthrough. Use deterministic scripted player inputs through the real input/simulation path. Record a machine-readable result and fail nonzero on any missed condition.
+
+Do not change this external gate file to make a failing game pass. If the command-line acceptance interface must change, update this profile only through a separate reviewed Game Finisher change with an explanation and equivalent or stronger coverage.
+
+## Release gates not automated here
+
+A green headless run does not establish physical controller operation, audible hardware output, window/fullscreen behavior on real displays, or human playability. Keep the COTE desktop playtest record marked NOT RUN until a tester performs it and records OS, display, controller, audio device, mission outcome, defeat/restart, and evidence.
+
+Do not claim commercial release readiness until packaging, independent QA, Atari/IP clearance, and transparent charitable-beneficiary/proceeds arrangements are addressed. The game's stated charitable purpose is AIDS-related work in Africa and Asia; do not invent beneficiaries or donation percentages.
+
+## Known limitations of this profile
+
+- This profile is a gate configuration, not an execution record.
+- The final runtime playthrough gate is expected to fail on the current baseline because its CLI acceptance interface does not yet exist.
+- Human desktop, physical controller, and audible hardware acceptance remain manual.
+- A successful Game Finisher run means only that every configured automated gate passed; it does not waive manual release gates.
