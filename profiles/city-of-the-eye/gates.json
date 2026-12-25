@@ -1,0 +1,26 @@
+[
+  {
+    "name": "configure",
+    "cmd": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release"
+  },
+  {
+    "name": "build",
+    "cmd": "cmake --build build --parallel 2"
+  },
+  {
+    "name": "unit_and_scene_tests",
+    "cmd": "ctest --test-dir build --output-on-failure"
+  },
+  {
+    "name": "scene_validation",
+    "cmd": "python3 tools/validate_scene.py"
+  },
+  {
+    "name": "playthrough_win_loss_restart",
+    "cmd": "python3 tools/acceptance/playthrough.py --scenario outer-circuit-gate --assert-win --assert-loss --assert-restart"
+  },
+  {
+    "name": "deterministic_replay",
+    "cmd": "python3 tools/acceptance/playthrough.py --scenario outer-circuit-gate --assert-deterministic-replay"
+  }
+]
