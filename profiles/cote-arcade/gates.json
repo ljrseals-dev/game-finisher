@@ -1,0 +1,34 @@
+[
+  {
+    "name": "configure_release",
+    "cmd": "cmake -S . -B build -DCOTE_ENGINE_INCLUDE_DIR=../game-engine-files/include -DCMAKE_BUILD_TYPE=Release"
+  },
+  {
+    "name": "build_release",
+    "cmd": "cmake --build build --parallel 2"
+  },
+  {
+    "name": "existing_gameplay_regressions",
+    "cmd": "./build/cote --self-test"
+  },
+  {
+    "name": "headless_startup",
+    "cmd": "SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy ./build/cote --smoke-test"
+  },
+  {
+    "name": "ctest_acceptance",
+    "cmd": "ctest --test-dir build --output-on-failure"
+  },
+  {
+    "name": "rendered_gameplay_screenshot",
+    "cmd": "./build/cote --screenshot build/cote-mission-1-1.png"
+  },
+  {
+    "name": "screenshot_integrity",
+    "cmd": "python3 {gates}/validate_screenshot.py build/cote-mission-1-1.png"
+  },
+  {
+    "name": "full_runtime_playthrough_win_loss_restart_replay",
+    "cmd": "./build/cote --acceptance-playthrough"
+  }
+]
